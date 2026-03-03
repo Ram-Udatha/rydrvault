@@ -25,13 +25,24 @@ const RootNavigator = () => {
   return (
     <NavigationContainer linking={linking} fallback={<></>}>
       <Stack.Navigator
+        initialRouteName="Home" // always start at the home screen
         screenOptions={{
           headerShown: false,
           animationEnabled: true,
           cardStyle: { backgroundColor: '#000000' },
         }}
       >
-        {!isAuthenticated ? (
+        {/* Home is always available; authentication only controls whether login/OTP screens
+            are pushed onto the stack later (for a guest flow similar to an e‑commerce site). */}
+        <Stack.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{
+            animationTypeForReplace: 'fade',
+          }}
+        />
+
+        {!isAuthenticated && (
           <>
             <Stack.Screen
               name="Login"
@@ -48,14 +59,6 @@ const RootNavigator = () => {
               }}
             />
           </>
-        ) : (
-          <Stack.Screen
-            name="Home"
-            component={HomeScreen}
-            options={{
-              animationTypeForReplace: 'fade',
-            }}
-          />
         )}
       </Stack.Navigator>
     </NavigationContainer>
