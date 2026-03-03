@@ -11,7 +11,7 @@ import {
 import { COLORS, SPACING, FONTS } from '../theme/colors';
 import useAuthStore from '../store/authStore';
 
-const HomeScreen = () => {
+const HomeScreen = ({ navigation }) => {
   const { user, logout } = useAuthStore();
 
   const categories = [
@@ -60,15 +60,26 @@ const HomeScreen = () => {
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerContent}>
-            <Text style={styles.greeting}>Welcome, {user?.name}! 👋</Text>
-            <Text style={styles.phoneNumber}>+91 {user?.phoneNumber}</Text>
+            <Text style={styles.greeting}>
+              {user ? `Welcome, ${user.name}! 👋` : 'Welcome to RYDRVAULT'}
+            </Text>
+            {user && <Text style={styles.phoneNumber}>+91 {user.phoneNumber}</Text>}
           </View>
-          <TouchableOpacity
-            style={styles.logoutButton}
-            onPress={() => logout()}
-          >
-            <Text style={styles.logoutText}>↧</Text>
-          </TouchableOpacity>
+          {user ? (
+            <TouchableOpacity
+              style={styles.logoutButton}
+              onPress={() => logout()}
+            >
+              <Text style={styles.logoutText}>↧</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              style={styles.loginLink}
+              onPress={() => navigation.navigate('Login')}
+            >
+              <Text style={styles.loginLinkText}>Login</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Search Bar */}
@@ -195,6 +206,19 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: COLORS.secondary,
     fontWeight: 'bold',
+  },
+  loginLink: {
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    backgroundColor: COLORS.primary,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loginLinkText: {
+    color: COLORS.secondary,
+    fontSize: FONTS.regular,
+    fontWeight: '600',
   },
   searchContainer: {
     backgroundColor: COLORS.darkGray,
